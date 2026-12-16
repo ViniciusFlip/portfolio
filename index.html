@@ -1,1 +1,291 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0b">
+
+  <title>Vinicius Araujo — Design & Tecnologia</title>
+  <meta name="description" content="Design, desenvolvimento e tecnologia para negócios.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { font-family: 'DM Sans', sans-serif; }
+    body { background: #0b0b0b; color: #f5f5f5; }
+    ::selection { background: #ff2b16; color: white; }
+    .accent { color: #ff2b16; }
+    .accent-bg { background: #ff2b16; }
+    .line { border-color: rgba(255,255,255,.1); }
+    input, textarea, select { outline: none; }
+    input:focus, textarea:focus, select:focus {
+      border-color: #ff2b16 !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="border-b line">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="font-bold tracking-tight text-lg">
+        VINICIUS<span class="accent">.</span>
+      </a>
+
+      <a href="#contato"
+         class="text-sm border line rounded-full px-5 py-2.5 hover:bg-white hover:text-black transition">
+        Vamos conversar <span class="accent">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="max-w-6xl mx-auto px-6 pt-28 pb-24 md:pt-40 md:pb-36">
+      <p class="text-xs uppercase tracking-[.25em] text-neutral-500 mb-8">
+        Design · Desenvolvimento · Tecnologia
+      </p>
+
+      <h1 class="text-5xl sm:text-6xl md:text-8xl font-semibold tracking-tight leading-[1.05] max-w-5xl">
+        Ideias que se tornam
+        <span class="accent">experiências.</span>
+      </h1>
+
+      <div class="mt-12 flex flex-col sm:flex-row sm:items-center gap-6">
+        <p class="text-neutral-400 text-base md:text-lg max-w-md leading-relaxed">
+          Crio marcas, sites e soluções digitais para negócios que querem evoluir.
+        </p>
+
+        <a href="https://wa.me/5512981870835"
+           target="_blank"
+           rel="noopener"
+           class="accent-bg text-white rounded-full px-7 py-4 inline-flex items-center justify-center gap-3 font-semibold text-sm hover:opacity-90 transition w-fit">
+          Iniciar um projeto
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="border-y line">
+      <div class="max-w-6xl mx-auto px-6 py-20">
+        <div class="flex items-end justify-between mb-12">
+          <h2 class="text-2xl md:text-3xl font-semibold">O que eu faço<span class="accent">.</span></h2>
+          <span class="text-xs text-neutral-500">01 — 04</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-x-16">
+          <div class="py-7 border-t line">
+            <span class="text-xs accent">01</span>
+            <h3 class="text-xl font-medium mt-3">Identidade visual</h3>
+            <p class="text-sm text-neutral-500 mt-2">Marcas com personalidade e propósito.</p>
+          </div>
+
+          <div class="py-7 border-t line">
+            <span class="text-xs accent">02</span>
+            <h3 class="text-xl font-medium mt-3">Sites & Landing Pages</h3>
+            <p class="text-sm text-neutral-500 mt-2">Presença digital que gera oportunidades.</p>
+          </div>
+
+          <div class="py-7 border-t line">
+            <span class="text-xs accent">03</span>
+            <h3 class="text-xl font-medium mt-3">Software</h3>
+            <p class="text-sm text-neutral-500 mt-2">Aplicações e produtos digitais.</p>
+          </div>
+
+          <div class="py-7 border-t line">
+            <span class="text-xs accent">04</span>
+            <h3 class="text-xl font-medium mt-3">Automações</h3>
+            <p class="text-sm text-neutral-500 mt-2">Integrações e processos inteligentes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="max-w-6xl mx-auto px-6 py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div>
+          <p class="text-xs uppercase tracking-[.2em] text-neutral-500 mb-4">Trabalhos selecionados</p>
+          <h2 class="text-3xl md:text-5xl font-semibold tracking-tight">
+            Design em movimento<span class="accent">.</span>
+          </h2>
+        </div>
+
+        <a href="https://designerviniciusaraujo.github.io/web/"
+           target="_blank"
+           rel="noopener"
+           class="text-sm border-b border-neutral-600 pb-2 hover:text-red-500 hover:border-red-500 transition w-fit">
+          Explorar portfólio ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contato" class="border-t line">
+      <div class="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-16">
+
+        <div>
+          <p class="text-xs uppercase tracking-[.2em] text-neutral-500 mb-5">
+            Contato
+          </p>
+
+          <h2 class="text-4xl md:text-6xl font-semibold tracking-tight leading-tight">
+            Vamos criar algo
+            <span class="accent">novo?</span>
+          </h2>
+
+          <p class="text-neutral-400 mt-7 max-w-sm leading-relaxed">
+            Conte um pouco sobre seu projeto. Vamos conversar.
+          </p>
+
+          <a href="https://wa.me/5512981870835"
+             target="_blank"
+             rel="noopener"
+             class="mt-10 inline-flex items-center gap-3 accent-bg rounded-full px-7 py-4 font-semibold text-sm hover:opacity-90 transition">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            Falar pelo WhatsApp
+          </a>
+        </div>
+
+        <!-- FORM -->
+        <form id="contactForm" class="space-y-6">
+
+          <div>
+            <label for="name" class="block text-sm text-neutral-400 mb-2">Seu nome</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              placeholder="Como posso te chamar?"
+              class="w-full bg-transparent border line rounded-xl px-4 py-4 text-sm placeholder:text-neutral-600">
+          </div>
+
+          <div>
+            <label for="service" class="block text-sm text-neutral-400 mb-2">O que você precisa?</label>
+            <select
+              id="service"
+              name="service"
+              required
+              class="w-full bg-[#111] border line rounded-xl px-4 py-4 text-sm text-neutral-300">
+              <option value="">Selecione um serviço</option>
+              <option>Identidade visual</option>
+              <option>Site ou Landing Page</option>
+              <option>Software</option>
+              <option>Automação</option>
+              <option>Outro projeto</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm text-neutral-400 mb-2">Mensagem</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Conte brevemente sobre sua ideia..."
+              class="w-full bg-transparent border line rounded-xl px-4 py-4 text-sm placeholder:text-neutral-600 resize-none"></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full accent-bg rounded-xl py-4 font-semibold text-sm flex items-center justify-center gap-3 hover:opacity-90 transition">
+            Enviar pelo WhatsApp
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </button>
+
+          <p class="text-xs text-neutral-600 text-center">
+            Você será direcionado ao WhatsApp para enviar sua mensagem.
+          </p>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t line">
+    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row gap-6 items-center justify-between">
+
+      <a href="#" class="font-bold tracking-tight">
+        VINICIUS<span class="accent">.</span>
+      </a>
+
+      <div class="flex items-center gap-6 text-neutral-500">
+        <a href="https://www.instagram.com/viniciusaraujohub/"
+           target="_blank" rel="noopener"
+           aria-label="Instagram"
+           class="hover:text-white transition">
+          <i data-lucide="instagram" class="w-5 h-5"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/viniciusa00/"
+           target="_blank" rel="noopener"
+           aria-label="LinkedIn"
+           class="hover:text-white transition">
+          <i data-lucide="linkedin" class="w-5 h-5"></i>
+        </a>
+
+        <a href="https://github.com/ViniciusFlip/"
+           target="_blank" rel="noopener"
+           aria-label="GitHub"
+           class="hover:text-white transition">
+          <i data-lucide="github" class="w-5 h-5"></i>
+        </a>
+
+        <a href="https://wa.me/5512981870835"
+           target="_blank" rel="noopener"
+           aria-label="WhatsApp"
+           class="hover:text-white transition">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+        </a>
+      </div>
+
+      <p class="text-xs text-neutral-600">
+        © <span id="year"></span> Vinicius Araujo
+      </p>
+
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const phone = "5512981870835";
+
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value.trim();
+
+      const text = [
+        "Olá! Vim pelo seu site.",
+        "",
+        "Nome: " + name,
+        "Serviço: " + service,
+        "Projeto: " + message
+      ].join("\n");
+
+      const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+
+      window.open(url, "_blank");
+    });
+  </script>
+
+</body>
+</html>
