@@ -15,33 +15,96 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    * { font-family: 'DM Sans', sans-serif; }
-    body { background: #0b0b0b; color: #f5f5f5; }
-    ::selection { background: #ff2b16; color: white; }
-    .accent { color: #ff2b16; }
-    .accent-bg { background: #ff2b16; }
-    .line { border-color: rgba(255,255,255,.1); }
-    input, textarea, select { outline: none; }
-    input:focus, textarea:focus, select:focus {
-      border-color: #ff2b16 !important;
-    }
-  </style>
 </head>
+<style>
+  .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
 
-<body>
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+
+  background-size: 48px 48px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    rgba(0,0,0,.7) 65%,
+    transparent 100%
+  );
+}
+
+.btn-nerd {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, #ff2b16, #c91d0d);
+  color: #fff;
+  border: 1px solid rgba(255, 80, 50, .7);
+  box-shadow:
+    0 0 12px rgba(255, 43, 22, .2),
+    inset 0 1px 0 rgba(255,255,255,.2);
+  transition: all .3s ease;
+}
+
+.btn-nerd::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255,255,255,.3) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform .6s ease;
+  z-index: -1;
+}
+
+.btn-nerd:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 25px rgba(255, 43, 22, .3),
+    0 0 18px rgba(255, 43, 22, .2);
+}
+
+.btn-nerd:hover::before {
+  transform: translateX(120%);
+}
+
+.btn-nerd:active {
+  transform: scale(.96);
+}
+
+.btn-nerd:focus-visible {
+  outline: 2px solid #ff725f;
+  outline-offset: 4px;
+}
+</style>
+<body class="bg-[#0b0b0b] text-[#f5f5f5] selection:bg-[#ff2b16] selection:text-white">
 
   <!-- HEADER -->
-  <header class="border-b line">
+  <header class="border-b border-white/10">
     <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
       <a href="#" class="font-bold tracking-tight text-lg">
-        VINICIUS<span class="accent">.</span>
+        <img style="width: 58px;" src="logo.png" alt="Logo" class="w-10 h-10">
+
       </a>
 
       <a href="#contato"
-         class="text-sm border line rounded-full px-5 py-2.5 hover:bg-white hover:text-black transition">
-        Vamos conversar <span class="accent">↗</span>
+         class="text-sm border border-white/10 rounded-full px-5 py-2.5 hover:bg-white hover:text-black transition">
+        Vamos conversar <span class="text-[#ff2b16]">↗</span>
       </a>
     </div>
   </header>
@@ -49,60 +112,92 @@
   <main>
 
     <!-- HERO -->
-    <section class="max-w-6xl mx-auto px-6 pt-28 pb-24 md:pt-40 md:pb-36">
-      <p class="text-xs uppercase tracking-[.25em] text-neutral-500 mb-8">
-        Design · Desenvolvimento · Tecnologia
-      </p>
+    <section class="max-w-6xl mx-auto px-6 min-h-[calc(100svh-5rem)] py-10 md:py-12 flex items-center">
+      <div class="w-full grid md:grid-cols-[minmax(0,1fr)_auto] items-center gap-10 md:gap-16">
+        <div>
+          <p class="text-xs uppercase tracking-[.25em] text-neutral-500 mb-5 md:mb-7">
+            Design · Programação · Tecnologia
+          </p>
 
-      <h1 class="text-5xl sm:text-6xl md:text-8xl font-semibold tracking-tight leading-[1.05] max-w-5xl">
-        Ideias que se tornam
-        <span class="accent">experiências.</span>
-      </h1>
+          <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[1.02] max-w-5xl">
+            Ideias que se tornam
+            <span class="text-[#ff2b16]">experiências.</span>
+          </h1>
 
-      <div class="mt-12 flex flex-col sm:flex-row sm:items-center gap-6">
-        <p class="text-neutral-400 text-base md:text-lg max-w-md leading-relaxed">
-          Crio marcas, sites e soluções digitais para negócios que querem evoluir.
-        </p>
+          <div class="mt-7 md:mt-9 flex flex-col sm:flex-row sm:items-center gap-5 md:gap-6">
+            <p class="text-neutral-400 text-sm md:text-base max-w-md leading-relaxed">
+              Crio marcas, sites e soluções digitais para negócios que querem evoluir.
+            </p>
 
-        <a href="https://wa.me/5512981870835"
-           target="_blank"
-           rel="noopener"
-           class="accent-bg text-white rounded-full px-7 py-4 inline-flex items-center justify-center gap-3 font-semibold text-sm hover:opacity-90 transition w-fit">
-          Iniciar um projeto
-          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-        </a>
+            <a href="https://wa.me/5512981870835"
+               target="_blank"
+               rel="noopener"
+               class="btn-nerd bg-[#ff2b16] text-white rounded-full px-6 py-3.5 inline-flex items-center justify-center gap-3 font-semibold text-sm hover:opacity-80 hover:-translate-y-0.5 transition duration-200 w-fit">
+              Iniciar um projeto
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex md:flex-col items-center md:items-end gap-3 md:gap-4">
+          <span class="hidden md:block text-[10px] uppercase tracking-[.2em] text-neutral-600 mb-2">
+            Conecte-se
+          </span>
+          <div class="flex items-center gap-3">
+            <a href="https://www.instagram.com/viniciusaraujohub/" target="_blank" rel="noopener"
+               aria-label="Instagram"
+               class="w-10 h-10 md:w-11 md:h-11 rounded-full border border-white/10 flex items-center justify-center text-neutral-400 hover:text-white hover:border-white hover:-translate-y-1 transition duration-200">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="https://www.facebook.com/vinicius.flip.2025/" target="_blank" rel="noopener"
+               aria-label="Facebook"
+               class="w-10 h-10 md:w-11 md:h-11 rounded-full border border-white/10 flex items-center justify-center text-neutral-400 hover:text-white hover:border-white hover:-translate-y-1 transition duration-200">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </a>
+            <a href="https://github.com/ViniciusFlip/" target="_blank" rel="noopener"
+               aria-label="GitHub"
+               class="w-10 h-10 md:w-11 md:h-11 rounded-full border border-white/10 flex items-center justify-center text-neutral-400 hover:text-white hover:border-white hover:-translate-y-1 transition duration-200">
+              <i data-lucide="github" class="w-5 h-5"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/viniciusa00/" target="_blank" rel="noopener"
+               aria-label="LinkedIn"
+               class="w-10 h-10 md:w-11 md:h-11 rounded-full border border-white/10 flex items-center justify-center text-neutral-400 hover:text-white hover:border-white hover:-translate-y-1 transition duration-200">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- SERVICES -->
-    <section class="border-y line">
+    <section class="border-y border-white/10 bg-[#151515] rounded-t-[2rem] overflow-hidden">
       <div class="max-w-6xl mx-auto px-6 py-20">
         <div class="flex items-end justify-between mb-12">
-          <h2 class="text-2xl md:text-3xl font-semibold">O que eu faço<span class="accent">.</span></h2>
+          <h2 class="text-2xl md:text-3xl font-semibold">O que eu faço<span class="text-[#ff2b16]">.</span></h2>
           <span class="text-xs text-neutral-500">01 — 04</span>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-x-16">
-          <div class="py-7 border-t line">
-            <span class="text-xs accent">01</span>
+          <div class="py-7 border-t border-white/10">
+            <span class="text-xs text-[#ff2b16]">01</span>
             <h3 class="text-xl font-medium mt-3">Identidade visual</h3>
             <p class="text-sm text-neutral-500 mt-2">Marcas com personalidade e propósito.</p>
           </div>
 
-          <div class="py-7 border-t line">
-            <span class="text-xs accent">02</span>
+          <div class="py-7 border-t border-white/10">
+            <span class="text-xs text-[#ff2b16]">02</span>
             <h3 class="text-xl font-medium mt-3">Sites & Landing Pages</h3>
             <p class="text-sm text-neutral-500 mt-2">Presença digital que gera oportunidades.</p>
           </div>
 
-          <div class="py-7 border-t line">
-            <span class="text-xs accent">03</span>
+          <div class="py-7 border-t border-white/10">
+            <span class="text-xs text-[#ff2b16]">03</span>
             <h3 class="text-xl font-medium mt-3">Software</h3>
             <p class="text-sm text-neutral-500 mt-2">Aplicações e produtos digitais.</p>
           </div>
 
-          <div class="py-7 border-t line">
-            <span class="text-xs accent">04</span>
+          <div class="py-7 border-t border-white/10">
+            <span class="text-xs text-[#ff2b16]">04</span>
             <h3 class="text-xl font-medium mt-3">Automações</h3>
             <p class="text-sm text-neutral-500 mt-2">Integrações e processos inteligentes.</p>
           </div>
@@ -116,7 +211,7 @@
         <div>
           <p class="text-xs uppercase tracking-[.2em] text-neutral-500 mb-4">Trabalhos selecionados</p>
           <h2 class="text-3xl md:text-5xl font-semibold tracking-tight">
-            Design em movimento<span class="accent">.</span>
+            Design em movimento<span class="text-[#ff2b16]">.</span>
           </h2>
         </div>
 
@@ -130,7 +225,7 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contato" class="border-t line">
+    <section id="contato" class="border-t border-white/10">
       <div class="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-16">
 
         <div>
@@ -140,7 +235,7 @@
 
           <h2 class="text-4xl md:text-6xl font-semibold tracking-tight leading-tight">
             Vamos criar algo
-            <span class="accent">novo?</span>
+            <span class="text-[#ff2b16]">novo?</span>
           </h2>
 
           <p class="text-neutral-400 mt-7 max-w-sm leading-relaxed">
@@ -150,7 +245,7 @@
           <a href="https://wa.me/5512981870835"
              target="_blank"
              rel="noopener"
-             class="mt-10 inline-flex items-center gap-3 accent-bg rounded-full px-7 py-4 font-semibold text-sm hover:opacity-90 transition">
+             class="mt-10 inline-flex items-center gap-3 bg-[#ff2b16] rounded-full px-7 py-4 font-semibold text-sm hover:opacity-90 transition">
             <i data-lucide="message-circle" class="w-5 h-5"></i>
             Falar pelo WhatsApp
           </a>
@@ -167,7 +262,7 @@
               type="text"
               required
               placeholder="Como posso te chamar?"
-              class="w-full bg-transparent border line rounded-xl px-4 py-4 text-sm placeholder:text-neutral-600">
+              class="w-full bg-transparent border border-white/10 rounded-xl px-4 py-4 text-sm placeholder:text-neutral-600">
           </div>
 
           <div>
@@ -176,7 +271,7 @@
               id="service"
               name="service"
               required
-              class="w-full bg-[#111] border line rounded-xl px-4 py-4 text-sm text-neutral-300">
+              class="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-4 text-sm text-neutral-300">
               <option value="">Selecione um serviço</option>
               <option>Identidade visual</option>
               <option>Site ou Landing Page</option>
@@ -194,12 +289,12 @@
               rows="4"
               required
               placeholder="Conte brevemente sobre sua ideia..."
-              class="w-full bg-transparent border line rounded-xl px-4 py-4 text-sm placeholder:text-neutral-600 resize-none"></textarea>
+              class="w-full bg-transparent border border-white/10 rounded-xl px-4 py-4 text-sm placeholder:text-neutral-600 resize-none"></textarea>
           </div>
 
           <button
             type="submit"
-            class="w-full accent-bg rounded-xl py-4 font-semibold text-sm flex items-center justify-center gap-3 hover:opacity-90 transition">
+            class="w-full bg-[#ff2b16] rounded-xl py-4 font-semibold text-sm flex items-center justify-center gap-3 hover:opacity-90 transition">
             Enviar pelo WhatsApp
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </button>
@@ -215,52 +310,66 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t line">
-    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row gap-6 items-center justify-between">
+  <footer class="border-t border-white/10 bg-[#090909]">
+    <div class="max-w-6xl mx-auto px-6 pt-16 pb-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 pb-14">
+        <div class="lg:col-span-2">
+          <a href="#" class="font-bold tracking-tight text-xl">
+            <img style="width: 60px;" src="logo.png"><span class="text-[#ff2b16]">.</span>
+          </a>
+          <p class="text-sm text-neutral-500 leading-relaxed max-w-sm mt-5">
+            Design, desenvolvimento e tecnologia para transformar ideias em experiências digitais.
+          </p>
+          <a href="https://wa.me/5512981870835" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 text-sm text-neutral-300 hover:text-white transition mt-6">
+            <i data-lucide="message-circle" class="w-4 h-4 text-[#ff2b16]"></i>
+            Vamos conversar
+            <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+          </a>
+        </div>
 
-      <a href="#" class="font-bold tracking-tight">
-        VINICIUS<span class="accent">.</span>
-      </a>
+        <div>
+          <h3 class="text-xs uppercase tracking-[.2em] text-neutral-300 font-semibold mb-5">Navegação</h3>
+          <nav class="flex flex-col items-start gap-3 text-sm text-neutral-500">
+            <a href="#" class="hover:text-white transition">Início</a>
+            <a href="#contato" class="hover:text-white transition">Contato</a>
+            <a href="https://designerviniciusaraujo.github.io/web/" target="_blank" rel="noopener" class="hover:text-white transition">Portfólio</a>
+          </nav>
+        </div>
 
-      <div class="flex items-center gap-6 text-neutral-500">
-        <a href="https://www.instagram.com/viniciusaraujohub/"
-           target="_blank" rel="noopener"
-           aria-label="Instagram"
-           class="hover:text-white transition">
-          <i data-lucide="instagram" class="w-5 h-5"></i>
-        </a>
-
-        <a href="https://www.linkedin.com/in/viniciusa00/"
-           target="_blank" rel="noopener"
-           aria-label="LinkedIn"
-           class="hover:text-white transition">
-          <i data-lucide="linkedin" class="w-5 h-5"></i>
-        </a>
-
-        <a href="https://github.com/ViniciusFlip/"
-           target="_blank" rel="noopener"
-           aria-label="GitHub"
-           class="hover:text-white transition">
-          <i data-lucide="github" class="w-5 h-5"></i>
-        </a>
-
-        <a href="https://wa.me/5512981870835"
-           target="_blank" rel="noopener"
-           aria-label="WhatsApp"
-           class="hover:text-white transition">
-          <i data-lucide="message-circle" class="w-5 h-5"></i>
-        </a>
+        <div>
+          <h3 class="text-xs uppercase tracking-[.2em] text-neutral-300 font-semibold mb-5">Redes sociais</h3>
+          <div class="grid grid-cols-2 gap-3 text-sm text-neutral-500">
+            <a href="https://www.instagram.com/viniciusaraujohub/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-white hover:translate-x-1 transition duration-200">
+              <i data-lucide="instagram" class="w-4 h-4"></i> Instagram
+            </a>
+            <a href="https://www.facebook.com/vinicius.flip.2025/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-white hover:translate-x-1 transition duration-200">
+              <i data-lucide="facebook" class="w-4 h-4"></i> Facebook
+            </a>
+            <a href="https://github.com/ViniciusFlip/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-white hover:translate-x-1 transition duration-200">
+              <i data-lucide="github" class="w-4 h-4"></i> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/viniciusa00/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-white hover:translate-x-1 transition duration-200">
+              <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+            </a>
+          </div>
+        </div>
       </div>
 
-      <p class="text-xs text-neutral-600">
-        © <span id="year"></span> Vinicius Araujo
-      </p>
-
+      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row gap-4 items-center justify-between">
+        <p class="text-xs text-neutral-600">
+          © <span id="year"></span> Vinicius Araujo. Todos os direitos reservados.
+        </p>
+        <p class="text-xs text-neutral-600">Feito com criatividade e tecnologia.</p>
+        <a href="#contato" class="text-xs text-neutral-500 hover:text-white transition">
+          Iniciar um projeto <span class="text-[#ff2b16]">↗</span>
+        </a>
+      </div>
     </div>
   </footer>
 
   <script>
-    lucide.createIcons();
+    document.addEventListener("DOMContentLoaded", () => lucide.createIcons());
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
