@@ -11,6 +11,7 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -276,6 +277,103 @@
       }
     }
 
+    /* PORTFOLIO SWIPER */
+    .portfolio-swiper {
+      width: 100%;
+      overflow: visible;
+    }
+
+    .portfolio-slide {
+      min-height: clamp(260px, 42vw, 520px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 5px 24px;
+    }
+
+    .portfolio-slide img {
+      display: block;
+      width: 100%;
+      height: clamp(240px, 40vw, 500px);
+      object-fit: contain;
+      object-position: center;
+      background: transparent;
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: transform .5s ease;
+    }
+
+    .portfolio-slide.swiper-slide-active img {
+      transform: scale(1.015);
+    }
+
+    .portfolio-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .portfolio-nav {
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 999px;
+      color: #f5f5f5;
+      background: rgba(255,255,255,.025);
+      transition: color .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .portfolio-nav:hover:not(.swiper-button-disabled) {
+      color: #ff2b16;
+      border-color: rgba(255,43,22,.65);
+      background: rgba(255,43,22,.07);
+    }
+
+    .portfolio-nav.swiper-button-disabled {
+      opacity: .3;
+      cursor: default;
+    }
+
+    .portfolio-progress {
+      position: relative;
+      width: min(180px, 30vw);
+      height: 2px;
+      overflow: hidden;
+      background: rgba(255,255,255,.14);
+    }
+
+    .portfolio-progress .swiper-pagination-progressbar-fill {
+      background: #ff2b16;
+      transform-origin: left center;
+    }
+
+    .portfolio-counter {
+      min-width: 42px;
+      color: #737373;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .08em;
+    }
+
+    @media (max-width: 640px) {
+      .portfolio-slide {
+        min-height: 270px;
+        padding: 8px 0 18px;
+      }
+
+      .portfolio-slide img {
+        height: 280px;
+      }
+
+      .portfolio-nav {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -290,9 +388,9 @@
   <!-- HEADER -->
   <header class="border-b border-white/10">
     <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="#" class="font-bold tracking-tight text-lg">
+      <a href="#" class="flex items-center gap-3 font-bold tracking-tight text-lg" aria-label="Vinicius Araujo — Design Digital">
         <img style="width: 58px;" src="logo.png" alt="Logo" class="w-10 h-10">
-
+        <span class="text-[9px] sm:text-[10px] font-medium uppercase tracking-[.22em] leading-none text-neutral-500">Design Digital</span>
       </a>
 
       <a href="#contato"
@@ -398,8 +496,8 @@
     </section>
 
     <!-- PORTFOLIO -->
-    <section class="max-w-6xl mx-auto px-6 py-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+    <section id="portfolio" class="max-w-6xl mx-auto px-6 py-20 md:py-24 overflow-hidden">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-8 md:mb-10">
         <div>
           <p class="text-xs uppercase tracking-[.2em] text-neutral-500 mb-4">Trabalhos selecionados</p>
           <h2 class="text-3xl md:text-5xl font-semibold tracking-tight">
@@ -413,6 +511,44 @@
            class="text-sm border-b border-neutral-600 pb-2 hover:text-red-500 hover:border-red-500 transition w-fit">
           Explorar portfólio ↗
         </a>
+      </div>
+
+      <div class="relative">
+        <div class="swiper portfolio-swiper" aria-label="Projetos selecionados">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide portfolio-slide">
+              <img src="assets/images/job1.png" alt="Projeto de portfólio 1" loading="lazy" draggable="false">
+            </div>
+            <div class="swiper-slide portfolio-slide">
+              <img src="assets/images/job2.png" alt="Projeto de portfólio 2" loading="lazy" draggable="false">
+            </div>
+            <div class="swiper-slide portfolio-slide">
+              <img src="assets/images/job3.png" alt="Projeto de portfólio 3" loading="lazy" draggable="false">
+            </div>
+            <div class="swiper-slide portfolio-slide">
+              <img src="assets/images/job4.png" alt="Projeto de portfólio 4" loading="lazy" draggable="false">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-5 border-t border-white/10 pt-5">
+          <div class="flex items-center gap-3">
+            <span id="portfolioCurrent" class="portfolio-counter">01</span>
+            <div class="portfolio-progress" aria-label="Progresso do carrossel">
+              <div class="swiper-pagination-progressbar-fill" id="portfolioProgress"></div>
+            </div>
+            <span class="portfolio-counter">04</span>
+          </div>
+
+          <div class="portfolio-controls">
+            <button type="button" class="portfolio-nav" id="portfolioPrev" aria-label="Projeto anterior">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <button type="button" class="portfolio-nav" id="portfolioNext" aria-label="Próximo projeto">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -578,12 +714,47 @@
   </footer>
 
   
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
 
       // Lucide
       if (window.lucide) {
         lucide.createIcons();
+      }
+
+      // Carrossel do portfólio
+      const portfolioCurrent = document.getElementById("portfolioCurrent");
+      const portfolioProgress = document.getElementById("portfolioProgress");
+
+      if (window.Swiper) {
+        new Swiper(".portfolio-swiper", {
+          slidesPerView: 1,
+          spaceBetween: 24,
+          speed: 650,
+          loop: false,
+          grabCursor: true,
+          watchOverflow: true,
+          navigation: {
+            prevEl: "#portfolioPrev",
+            nextEl: "#portfolioNext"
+          },
+          on: {
+            init(swiper) {
+              updatePortfolioProgress(swiper);
+            },
+            slideChange(swiper) {
+              updatePortfolioProgress(swiper);
+            }
+          }
+        });
+      }
+
+      function updatePortfolioProgress(swiper) {
+        const current = String(swiper.realIndex + 1).padStart(2, "0");
+        const progress = ((swiper.realIndex + 1) / swiper.slides.length) * 100;
+        portfolioCurrent.textContent = current;
+        portfolioProgress.style.width = progress + "%";
       }
 
       // Ano automático
